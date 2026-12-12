@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --eco-forest: #1b4332;
+  --eco-leaf: #2d6a4f;
+  --eco-mint: #d8f3dc;
+  --eco-amber: #e76f51;
+  --eco-bg: #f8f9fa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #111827;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Leaflet overrides for clean EcoBite popups */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.ecobite-pin {
+  background: transparent;
+  border: none;
+}

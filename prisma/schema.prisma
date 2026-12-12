@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  password_hash String
+  role          String   // VENDOR | CONSUMER | NGO_PARTNER
+  location_lat  Float    @default(12.9716)
+  location_lng  Float    @default(77.5946)
+  address       String   @default("Bengaluru, Karnataka")
+  created_at    DateTime @default(now())
+
+  vendorProfile        VendorProfile?
+  consumerReservations Reservation[]  @relation("ConsumerReservations")
+  consumerImpactLogs   ImpactLog[]    @relation("ConsumerImpactLogs")
+
+  @@map("Users")
+}
+
+model VendorProfile {
+  id                      String   @id @default(cuid())
+  user_id                 String   @unique
+  business_name           String
+  business_type           String   // Restaurant | Café | Bakery | Grocery
+  verified_badge          Boolean  @default(true)
+  total_revenue_recovered Float    @default(0)
+  total_co2e_saved_kg     Float    @default(0)
+  rating                  Float    @default(4.8)
+  ngo_partner_name        String?  @default("Robin Hood Army Bengaluru")
+  upi_id                  String   @default("ecobite.vendor@okicici")
+
+  user         User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  listings     FoodListing[]
+  reservations Reservation[] @relation("VendorReservations")
+  impactLogs   ImpactLog[]   @relation("VendorImpactLogs")
+
+  @@map("VendorProfiles")
+}
+
+model FoodListing {
+  id                         String   @id @default(cuid())
+  vendor_id                  String
+  title                      String
+  description                String
+  category                   String   // Bakery | Prepared Meal | Produce | Dairy/Café
+  image_url                  String
+  quantity_total             Int
+  quantity_available         Int
+  estimated_weight_kg_per_unit Float
+  original_price_inr         Float
+  discounted_price_inr       Float
+  discount_percent           Int
+  pickup_window_start        DateTime
+  pickup_window_end          DateTime
+  expiry_time                DateTime
+  status                     String   @default("ACTIVE") // ACTIVE | SOLD_OUT | EXPIRED | ROUTED_TO_NGO
+  dietary_tags               String   @default("Veg")
+  created_at                 DateTime @default(now())
+
+  vendor       VendorProfile @relation(fields: [vendor_id], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+
+  @@map("FoodListings")
+}
+
+model Reservation {
+  id             String    @id @default(cuid())
+  listing_id     String
+  consumer_id    String
+  vendor_id      String
+  quantity       Int
+  total_paid_inr Float
+  qr_token       String    @unique
+  status         String    @default("RESERVED") // RESERVED | PICKED_UP | CANCELLED
+  co2e_saved_kg  Float
+  payment_method String    @default("UPI")
+  payment_status String    @default("PAID") // PAID | PENDING
+  payment_ref    String?
+  picked_up_at   DateTime?
+  created_at     DateTime  @default(now())
+
+  listing   FoodListing   @relation(fields: [listing_id], references: [id], onDelete: Cascade)
+  consumer  User          @relation("ConsumerReservations", fields: [consumer_id], references: [id], onDelete: Cascade)
+  vendor    VendorProfile @relation("VendorReservations", fields: [vendor_id], references: [id], onDelete: Cascade)
+  impactLog ImpactLog?
+
+  @@map("Reservations")
+}
+
+model ImpactLog {
+  id              String   @id @default(cuid())
+  reservation_id  String   @unique
+  consumer_id     String
+  vendor_id       String
+  meals_rescued   Int
+  food_weight_kg  Float
+  co2e_avoided_kg Float
+  recorded_at     DateTime @default(now())
+
+  reservation Reservation   @relation(fields: [reservation_id], references: [id], onDelete: Cascade)
+  consumer    User          @relation("ConsumerImpactLogs", fields: [consumer_id], references: [id], onDelete: Cascade)
+  vendor      VendorProfile @relation("VendorImpactLogs", fields: [vendor_id], references: [id], onDelete: Cascade)
+
+  @@map("ImpactLogs")
+}
+
+model AiTrainingExample {
+  id                     String   @id @default(cuid())
+  food_name              String
+  category               String
+  keywords               String
+  estimated_weight_kg    Float    @default(0.8)
+  typical_price_inr      Float    @default(300)
+  dietary_tags           String   @default("Veg")
+  sample_image_url       String?
+  created_at             DateTime @default(now())
+
+  @@map("AiTrainingExamples")
+}

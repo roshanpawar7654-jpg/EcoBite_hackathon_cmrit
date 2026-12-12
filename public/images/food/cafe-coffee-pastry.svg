@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7EFE9"/>
+      <stop offset="100%" stop-color="#C8DDD0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <!-- Wooden tray -->
+  <rect x="130" y="95" rx="34" width="540" height="310" fill="#D8B38E" stroke="#A67B52" stroke-width="8"/>
+  <!-- Coffee cup -->
+  <circle cx="290" cy="250" r="88" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="5"/>
+  <circle cx="290" cy="250" r="70" fill="#6F4E37"/>
+  <path d="M275,230 Q290,205 305,230 Q320,255 290,280 Q260,255 275,230 Z" fill="#F6E6D4" opacity="0.88"/>
+  <rect x="372" y="236" rx="10" width="34" height="28" fill="#FFFFFF"/>
+  <!-- Muffin / Tart -->
+  <circle cx="515" cy="215" r="56" fill="#FDE68A"/>
+  <circle cx="515" cy="215" r="46" fill="#D97706"/>
+  <circle cx="500" cy="205" r="9" fill="#FFFBEB"/>
+  <circle cx="528" cy="218" r="7" fill="#FFFBEB"/>
+  <!-- Sandwich triangles -->
+  <polygon points="445,355 575,355 510,275" fill="#F5E1C8" stroke="#C68B59" stroke-width="5"/>
+  <polygon points="465,342 555,342 510,292" fill="#2D6A4F" opacity="0.85"/>
+  <polygon points="478,336 542,336 510,300" fill="#E76F51"/>
+  <rect x="28" y="28" rx="16" width="175" height="36" fill="#2D6A4F" opacity="0.92"/>
+  <text x="115" y="51" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CAFÉ &amp; DAIRY</text>
+</svg>

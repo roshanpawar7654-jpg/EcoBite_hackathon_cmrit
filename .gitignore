@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables (contains API keys — use .env.example as template)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database (auto-created and seeded on startup)
+prisma/*.db
+prisma/*.db-journal
+
+# Logs & OS files
+*.log
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Thumbs.db
