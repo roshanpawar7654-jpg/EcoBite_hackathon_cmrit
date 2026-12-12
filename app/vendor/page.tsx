@@ -125,22 +125,22 @@ const SAMPLE_PHOTOS = [
   {
     key: "bakery",
     label: "Artisan Bakery Tray",
-    url: "/images/food/bakery-croissant.svg",
+    url: "/images/food/bakery-croissant.jpg",
   },
   {
     key: "cafe",
     label: "Café & Muffin Box",
-    url: "/images/food/cafe-coffee-pastry.svg",
+    url: "/images/food/cafe-coffee-pastry.jpg",
   },
   {
     key: "produce",
     label: "Fresh Produce Crate",
-    url: "/images/food/fresh-produce-basket.svg",
+    url: "/images/food/fresh-produce-basket.jpg",
   },
   {
     key: "meal",
     label: "Veg Dum Biryani Pack",
-    url: "/images/food/prepared-meal-biryani.svg",
+    url: "/images/food/prepared-meal-biryani.jpg",
   },
 ];
 
@@ -165,7 +165,7 @@ export default function VendorDashboardPage() {
 
   // Snap & List state
   const [photoPreview, setPhotoPreview] = useState(
-    "/images/food/bakery-croissant.svg"
+    "/images/food/bakery-croissant.jpg"
   );
   const [selectedPreset, setSelectedPreset] = useState("bakery");
   const [uploadedFileName, setUploadedFileName] = useState("");

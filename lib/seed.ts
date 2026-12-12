@@ -337,7 +337,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Freshly baked morning batch of butter croissants, French brioche rolls, and cardamom knots. Zero preservatives, crisp crust.",
       category: "Bakery",
-      image_url: "/images/food/bakery-croissant.svg",
+      image_url: "/images/food/bakery-croissant.jpg",
       quantity_total: 8,
       quantity_available: 5,
       weight: 0.85,
@@ -355,7 +355,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "36-hour fermented country sourdough half-loaf paired with two warm glazed cinnamon swirls.",
       category: "Bakery",
-      image_url: "/images/food/artisan-sourdough.svg",
+      image_url: "/images/food/artisan-sourdough.jpg",
       quantity_total: 6,
       quantity_available: 4,
       weight: 1.1,
@@ -373,7 +373,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Chilled single-origin cold brew milk bottle paired with pesto mozzarella focaccia panini ready for evening pickup.",
       category: "Dairy/Café",
-      image_url: "/images/food/cafe-coffee-pastry.svg",
+      image_url: "/images/food/cafe-coffee-pastry.jpg",
       quantity_total: 7,
       quantity_available: 5,
       weight: 0.75,
@@ -391,7 +391,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Cafe display surplus: 2 dark chocolate muffins and 1 slice of baked berry cheesecake kept chilled.",
       category: "Dairy/Café",
-      image_url: "/images/food/cafe-coffee-pastry.svg",
+      image_url: "/images/food/artisan-sourdough.jpg",
       quantity_total: 5,
       quantity_available: 3,
       weight: 0.65,
@@ -409,7 +409,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "2.2 kg assortment of heirloom tomatoes, baby spinach, organic carrots, avocados, and bell peppers — cosmetically imperfect, 100% fresh.",
       category: "Produce",
-      image_url: "/images/food/fresh-produce-basket.svg",
+      image_url: "/images/food/fresh-produce-basket.jpg",
       quantity_total: 10,
       quantity_available: 7,
       weight: 2.2,
@@ -427,7 +427,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Ripe Nagpur oranges, Cavendish bananas, and sweet papayas packed for immediate consumption or smoothies.",
       category: "Produce",
-      image_url: "/images/food/fresh-produce-basket.svg",
+      image_url: "/images/food/tropical-fruit-bag.jpg",
       quantity_total: 8,
       quantity_available: 6,
       weight: 1.8,
@@ -445,7 +445,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Aromatic basmati dum biryani slow-cooked with saffron and paneer, packed hot with salan & cucumber raita.",
       category: "Prepared Meal",
-      image_url: "/images/food/prepared-meal-biryani.svg",
+      image_url: "/images/food/prepared-meal-biryani.jpg",
       quantity_total: 9,
       quantity_available: 4,
       weight: 0.95,
@@ -463,7 +463,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "3 soft rava idlis, 2 medu vadas, coconut chutney, sambar, and sweet kesari bath prepared fresh this afternoon.",
       category: "Prepared Meal",
-      image_url: "/images/food/prepared-meal-biryani.svg",
+      image_url: "/images/food/south-indian-tiffin.jpg",
       quantity_total: 12,
       quantity_available: 8,
       weight: 0.8,
@@ -481,7 +481,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Nutrient-dense protein bowl with herbed quinoa, grilled paneer cubes, sweet potato, chickpeas, and tahini dressing.",
       category: "Prepared Meal",
-      image_url: "/images/food/healthy-salad-bowl.svg",
+      image_url: "/images/food/healthy-salad-bowl.jpg",
       quantity_total: 8,
       quantity_available: 5,
       weight: 0.7,
@@ -499,7 +499,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "Mystery café box containing 2 almond croissants, 1 sourdough toastie, and 1 bottle of house cold brew.",
       category: "Bakery",
-      image_url: "/images/food/bakery-croissant.svg",
+      image_url: "/images/food/bakery-croissant.jpg",
       quantity_total: 6,
       quantity_available: 4,
       weight: 0.9,
@@ -546,7 +546,7 @@ export async function runSeed(reset = false): Promise<void> {
       description:
         "12 sealed meal portions routed via Smart NGO Fallback for same-evening community distribution.",
       category: "Prepared Meal",
-      image_url: "/images/food/prepared-meal-biryani.svg",
+      image_url: "/images/food/south-indian-tiffin.jpg",
       quantity_total: 12,
       quantity_available: 12,
       estimated_weight_kg_per_unit: 0.85,

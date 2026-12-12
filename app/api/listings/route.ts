@@ -9,10 +9,10 @@ import {
 import { estimateFoodAndTrashCO2eWithClimatiq } from "@/lib/climatiq";
 
 const CATEGORY_DEFAULT_IMAGES: Record<string, string> = {
-  Bakery: "/images/food/bakery-croissant.svg",
-  "Prepared Meal": "/images/food/prepared-meal-biryani.svg",
-  Produce: "/images/food/fresh-produce-basket.svg",
-  "Dairy/Café": "/images/food/cafe-coffee-pastry.svg",
+  Bakery: "/images/food/bakery-croissant.jpg",
+  "Prepared Meal": "/images/food/prepared-meal-biryani.jpg",
+  Produce: "/images/food/fresh-produce-basket.jpg",
+  "Dairy/Café": "/images/food/cafe-coffee-pastry.jpg",
 };
 
 export async function GET(req: Request) {
@@ -214,7 +214,7 @@ export async function POST(req: Request) {
       image_url && image_url.trim()
         ? image_url.trim()
         : CATEGORY_DEFAULT_IMAGES[category] ||
-          "/images/food/bakery-croissant.svg";
+          "/images/food/bakery-croissant.jpg";
 
     const listing = await prisma.foodListing.create({
       data: {
