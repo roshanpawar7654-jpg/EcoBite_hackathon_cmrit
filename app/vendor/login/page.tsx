@@ -54,9 +54,29 @@ export default function VendorLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        notify(data.error || "Sign in failed", "error");
+      const rawText = await res.text();
+      let data: {
+        error?: string;
+        user?: {
+          role: string;
+          name: string;
+          vendorProfile?: { business_name?: string } | null;
+        };
+      } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        notify(`Server error (HTTP ${res.status}). Please redeploy or try again.`, "error");
+        return;
+      }
+      if (!res.ok || !data.user) {
+        notify(
+          data.error ||
+            (res.status === 401
+              ? "Invalid email/password, or register your store in the 'Register New Store' tab."
+              : "Sign in failed"),
+          "error"
+        );
         return;
       }
       if (data.user.role !== "VENDOR") {
@@ -75,7 +95,7 @@ export default function VendorLoginPage() {
       );
       router.push("/vendor");
     } catch {
-      notify("Network error. Please try again.", "error");
+      notify("Connection failed. Please check your internet and try again.", "error");
     } finally {
       setSubmitting(false);
     }

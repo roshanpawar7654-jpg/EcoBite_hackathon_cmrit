@@ -41,9 +41,22 @@ export default function ConsumerLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        notify(data.error || "Sign in failed", "error");
+      const rawText = await res.text();
+      let data: { error?: string; user?: { role: string; name: string } } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        notify(`Server error (HTTP ${res.status}). Please redeploy or try again.`, "error");
+        return;
+      }
+      if (!res.ok || !data.user) {
+        notify(
+          data.error ||
+            (res.status === 401
+              ? "Invalid email/password, or create your account in the 'Create Consumer Account' tab."
+              : "Sign in failed"),
+          "error"
+        );
         return;
       }
       if (data.user.role !== "CONSUMER") {
@@ -57,7 +70,7 @@ export default function ConsumerLoginPage() {
       notify(`Welcome, ${data.user.name}!`, "success");
       router.push("/consumer");
     } catch {
-      notify("Network error. Please try again.", "error");
+      notify("Connection failed. Please check your internet and try again.", "error");
     } finally {
       setSubmitting(false);
     }
