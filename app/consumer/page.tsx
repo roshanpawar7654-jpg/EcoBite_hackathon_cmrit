@@ -275,6 +275,7 @@ export default function ConsumerDashboardPage() {
     try {
       const res = await fetch("/api/reservations", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           listing_id: selectedListing.id,
@@ -283,8 +284,15 @@ export default function ConsumerDashboardPage() {
           payment_ref: utrInput.trim() || undefined,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const rawText = await res.text();
+      let data: { error?: string; reservation?: ReservationItem } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        notify(`Server error (HTTP ${res.status}) during checkout.`, "error");
+        return;
+      }
+      if (!res.ok || !data.reservation) {
         notify(data.error || "Could not complete reservation", "error");
         return;
       }

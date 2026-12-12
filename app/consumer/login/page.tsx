@@ -38,6 +38,7 @@ export default function ConsumerLoginPage() {
 
       const res = await fetch(endpoint, {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });

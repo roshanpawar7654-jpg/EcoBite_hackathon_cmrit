@@ -27,17 +27,27 @@ export default function LoginChooserPage() {
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: ngoEmail, password: ngoPassword }),
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const rawText = await res.text();
+      let data: { error?: string; user?: { name: string } } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        notify(`Server error (HTTP ${res.status}). Please redeploy or try again.`, "error");
+        return;
+      }
+      if (!res.ok || !data.user) {
         notify(data.error || "Sign in failed", "error");
         return;
       }
       await refreshUser();
       notify(`Welcome, ${data.user.name}!`, "success");
       router.push("/ngo");
+    } catch {
+      notify("Connection failed. Please check your internet and try again.", "error");
     } finally {
       setSubmitting(false);
     }

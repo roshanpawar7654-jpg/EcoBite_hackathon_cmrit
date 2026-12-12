@@ -2,10 +2,16 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ensureSeeded } from "@/lib/seed";
 import {
+  ACCOUNTS_COOKIE_NAME,
+  buildUpdatedAccountsCookieValue,
+  buildUserSnapshot,
   hashPassword,
+  readSavedAccountsCookie,
   SESSION_COOKIE_NAME,
   signSessionToken,
 } from "@/lib/auth";
+
+export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   try {
@@ -84,27 +90,18 @@ export async function POST(req: Request) {
       include: { vendorProfile: true },
     });
 
+    const snapshot = buildUserSnapshot(user);
     const token = signSessionToken({
       userId: user.id,
       role: user.role as "VENDOR" | "CONSUMER" | "NGO_PARTNER",
       email: user.email,
-      userSnapshot: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role as "VENDOR" | "CONSUMER" | "NGO_PARTNER",
-        address: user.address,
-        location_lat: user.location_lat,
-        location_lng: user.location_lng,
-        vendorProfile: user.vendorProfile
-          ? {
-              id: user.vendorProfile.id,
-              business_name: user.vendorProfile.business_name,
-              business_type: user.vendorProfile.business_type,
-              upi_id: user.vendorProfile.upi_id,
-            }
-          : null,
-      },
+      userSnapshot: snapshot,
+    });
+    const existingSaved = await readSavedAccountsCookie();
+    const accountsCookieVal = buildUpdatedAccountsCookieValue(existingSaved, {
+      email: user.email,
+      passwordHash,
+      snapshot,
     });
 
     const { password_hash: _omit, ...safeUser } = user;
@@ -114,6 +111,12 @@ export async function POST(req: Request) {
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
+    });
+    res.cookies.set(ACCOUNTS_COOKIE_NAME, accountsCookieVal, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30,
     });
     return res;
   } catch (err) {

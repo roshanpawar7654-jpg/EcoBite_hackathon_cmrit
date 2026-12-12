@@ -215,7 +215,13 @@ type SqliteDb = {
 };
 
 function tryOpenLocalSqlite(): SqliteDb | null {
-  if (process.env.VERCEL === "1" || process.env.ECOBITE_FORCE_MEMORY_DB === "1") {
+  if (
+    process.env.VERCEL === "1" ||
+    process.env.VERCEL_ENV ||
+    process.env.NETLIFY === "true" ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.ECOBITE_FORCE_MEMORY_DB === "1"
+  ) {
     return null;
   }
   try {
@@ -227,7 +233,9 @@ function tryOpenLocalSqlite(): SqliteDb | null {
     if (!sqliteMod?.DatabaseSync) return null;
 
     const dbPath = path.resolve(process.cwd(), "prisma", "dev.db");
-    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    const dbDir = path.dirname(dbPath);
+    fs.mkdirSync(dbDir, { recursive: true });
+    fs.accessSync(dbDir, fs.constants.W_OK);
     const db = new sqliteMod.DatabaseSync(dbPath);
     db.exec("PRAGMA foreign_keys = ON;");
     db.exec(`
