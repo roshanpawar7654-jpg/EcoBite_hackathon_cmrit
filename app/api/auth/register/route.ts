@@ -88,6 +88,23 @@ export async function POST(req: Request) {
       userId: user.id,
       role: user.role as "VENDOR" | "CONSUMER" | "NGO_PARTNER",
       email: user.email,
+      userSnapshot: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role as "VENDOR" | "CONSUMER" | "NGO_PARTNER",
+        address: user.address,
+        location_lat: user.location_lat,
+        location_lng: user.location_lng,
+        vendorProfile: user.vendorProfile
+          ? {
+              id: user.vendorProfile.id,
+              business_name: user.vendorProfile.business_name,
+              business_type: user.vendorProfile.business_type,
+              upi_id: user.vendorProfile.upi_id,
+            }
+          : null,
+      },
     });
 
     const { password_hash: _omit, ...safeUser } = user;

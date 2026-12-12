@@ -197,6 +197,13 @@ export default function ConsumerLoginPage() {
             </button>
           </form>
 
+          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-[11px] text-[#1B4332]">
+            <p className="font-bold">Seeded Consumer Test Account:</p>
+            <p className="mt-0.5 font-mono">
+              consumer@ecobite.in / ecobite123
+            </p>
+          </div>
+
           <p className="text-center text-xs text-gray-500 pt-1">
             Are you a restaurant, bakery, café, or grocery seller?{" "}
             <Link

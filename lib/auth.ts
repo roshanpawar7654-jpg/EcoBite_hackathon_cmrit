@@ -9,10 +9,27 @@ function getAuthSecret(): string {
   return process.env.AUTH_SECRET || "ecobite-bengaluru-sustainability-secret-2026";
 }
 
+export interface SessionUserSnapshot {
+  id: string;
+  name: string;
+  email: string;
+  role: "VENDOR" | "CONSUMER" | "NGO_PARTNER";
+  address: string;
+  location_lat: number;
+  location_lng: number;
+  vendorProfile?: {
+    id: string;
+    business_name: string;
+    business_type: string;
+    upi_id: string;
+  } | null;
+}
+
 export interface SessionPayload {
   userId: string;
   role: "VENDOR" | "CONSUMER" | "NGO_PARTNER";
   email: string;
+  userSnapshot?: SessionUserSnapshot;
   exp: number;
 }
 
@@ -64,10 +81,50 @@ export async function getCurrentUser() {
     const payload = verifySessionToken(token);
     if (!payload) return null;
 
-    const user = await prisma.user.findUnique({
+    let user = await prisma.user.findUnique({
       where: { id: payload.userId },
       include: { vendorProfile: true },
     });
+
+    // Fallback: also look up by email in case serverless cold start re-seeded IDs
+    if (!user && payload.email) {
+      user = await prisma.user.findUnique({
+        where: { email: payload.email },
+        include: { vendorProfile: true },
+      });
+    }
+
+    // Restore newly registered user across ephemeral serverless containers using HMAC-signed snapshot
+    if (!user && payload.userSnapshot) {
+      const snap = payload.userSnapshot;
+      user = await prisma.user.create({
+        data: {
+          id: snap.id,
+          name: snap.name,
+          email: snap.email,
+          password_hash: "$2b$10$restored.session.placeholder.hash",
+          role: snap.role,
+          address: snap.address,
+          location_lat: snap.location_lat,
+          location_lng: snap.location_lng,
+          ...(snap.role === "VENDOR" && snap.vendorProfile
+            ? {
+                vendorProfile: {
+                  create: {
+                    id: snap.vendorProfile.id,
+                    business_name: snap.vendorProfile.business_name,
+                    business_type: snap.vendorProfile.business_type,
+                    verified_badge: true,
+                    upi_id: snap.vendorProfile.upi_id,
+                  },
+                },
+              }
+            : {}),
+        },
+        include: { vendorProfile: true },
+      });
+    }
+
     if (!user) return null;
 
     const { password_hash: _omit, ...safeUser } = user;

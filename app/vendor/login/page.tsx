@@ -265,6 +265,15 @@ export default function VendorLoginPage() {
             </button>
           </form>
 
+          <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 text-[11px] text-gray-700">
+            <p className="font-bold text-[#1B4332]">
+              Seeded Store Test Accounts (password: ecobite123):
+            </p>
+            <p className="mt-0.5 font-mono">
+              vendor@ecobite.in • koramangala@ecobite.in
+            </p>
+          </div>
+
           <p className="text-center text-xs text-gray-500 pt-1">
             Looking to buy surplus food?{" "}
             <Link
